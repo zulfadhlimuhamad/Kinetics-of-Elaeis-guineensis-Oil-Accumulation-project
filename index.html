@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agro-Product Calculus: Oil Palm Lipogenesis Rates</title>
+    <!-- Tailwind CSS for sleek, professional styling -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <!-- Chart.js CDN for interactive visualizations -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+        body { font-family: 'Plus Jakarta Sans', sans-serif; }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen p-4 md:p-8">
+
+    <div class="max-w-6xl mx-auto space-y-6">
+        <!-- Application Header -->
+        <header class="bg-emerald-800 text-white p-6 rounded-2xl shadow-xl flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+            <div>
+                <span class="text-xs font-bold uppercase tracking-widest bg-emerald-700 px-3 py-1 rounded-full text-emerald-100">SFP: Agro Product Technology</span>
+                <h1 class="text-2xl md:text-3xl font-bold mt-2">Calculus in Palm Oil Lipogenesis Optimization</h1>
+                <p class="text-emerald-200 text-sm mt-1">Interactive Derivation Tracker for DxP Tenera Fruits (MPOB & MARDI Kinematic Reference)</p>
+            </div>
+            <div class="text-right bg-emerald-900/50 p-3 rounded-xl border border-emerald-700/50 text-xs text-emerald-100 backdrop-blur-xs">
+                <strong>Target Framework:</strong> HTML5 / Chart.js v4<br>
+                <strong>Focus Variable:</strong> Absolute Accumulation Rate $f'(x)$
+            </div>
+        </header>
+
+        <!-- Main Workspace Grid -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            
+            <!-- Left Panel: Bioscience Problem & Mathematical Foundations -->
+            <div class="lg:col-span-1 space-y-6">
+                <!-- Problem Context -->
+                <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-200">
+                    <h2 class="text-lg font-semibold text-slate-900 border-b border-slate-100 pb-2 mb-3 flex items-center gap-2">
+                        <span class="w-2 h-5 bg-emerald-600 rounded-full"></span> Bioscience Scenario
+                    </h2>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        In Malaysian agro-processing, maximizing the **Oil Extraction Ratio (OER)** relies heavily on picking timelines. This simulator uses a Sigmoidal logistic function to map the total lipid mass percentage inside the mesocarp of a *DxP Tenera* oil palm bunch across its critical ripening window (**Days 140 to 175 post-anthesis**).
+                    </p>
+                    <div class="mt-3 text-xs bg-slate-50 p-2.5 rounded-lg border border-slate-100 text-slate-500">
+                        <strong>Data Reference Framework:</strong> Based on historical developmental profiles published via the <em>Malaysian Palm Oil Board (MPOB) Journal of Oil Palm Research</em> and <em>MARDI Technology Transfer Portals</em>.
+                    </div>
+                </div>
+
+                <!-- Mathematical Formulas -->
+                <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-200">
+                    <h2 class="text-lg font-semibold text-slate-900 border-b border-slate-100 pb-2 mb-3 flex items-center gap-2">
+                        <span class="w-2 h-5 bg-emerald-600 rounded-full"></span> Mathematical Modeling
+                    </h2>
+                    <div class="space-y-4 text-sm">
+                        <div>
+                            <span class="block font-medium text-slate-700 mb-1">Cumulative Growth Function $f(x)$:</span>
+                            <div class="bg-slate-900 text-emerald-400 p-3 rounded-xl font-mono text-center text-xs overflow-x-auto">
+                                f(x) = 25 / (1 + e^(-0.25 * (x - 156))) + 2
+                            </div>
+                            <p class="text-xs text-slate-500 mt-1">Calculates total oil content % at Day $x$. "25" is the carrying capacity, "156" is the inflection day of peak acceleration.</p>
+                        </div>
+                        <div>
+                            <span class="block font-medium text-slate-700 mb-1">First Derivative $f'(x)$ (Rate of Change):</span>
+                            <div class="bg-slate-900 text-amber-400 p-3 rounded-xl font-mono text-center text-xs overflow-x-auto">
+                                f'(x) = [6.25 * e^(-0.25*(x-156))] / [1 + e^(-0.25*(x-156))]²
+                            </div>
+                            <p class="text-xs text-slate-500 mt-1">Calculates the **instantaneous rate of oil synthesis** in percentage points per day.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Panel: Interactive Chart and Calculation Readout -->
+            <div class="lg:col-span-2 space-y-6">
+                <!-- Interactive Chart Canvas Container -->
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200">
+                    <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-4 gap-2">
+                        <div>
+                            <h2 class="text-xl font-bold text-slate-900">Lipogenesis & Derivative Track Analysis</h2>
+                            <p class="text-xs text-slate-500">Click anywhere on the plot space to isolate specific days and execute instantaneous rate calculation.</p>
+                        </div>
+                        <div class="flex gap-4 text-xs font-medium">
+                            <span class="flex items-center gap-1.5"><span class="w-3 h-3 bg-emerald-600 rounded-full"></span> f(x) Oil Mass %</span>
+                            <span class="flex items-center gap-1.5"><span class="w-3 h-3 bg-amber-500 rounded-full"></span> f'(x) Synthesis Rate</span>
+                        </div>
+                    </div>
+                    <div class="relative h-[340px] w-full">
+                        <canvas id="lipogenesisChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Dynamic Data Calculator Engine Card -->
+                <div id="inspectorCard" class="bg-gradient-to-br from-slate-900 to-slate-800 text-white p-6 rounded-2xl shadow-md transition-all duration-300 border border-slate-700 opacity-60">
+                    <div id="inspectorPrompt" class="text-center py-4 text-slate-400 text-sm font-medium">
+                        💡 Active Inspection Console: Click a point on the chart to read the derivative analysis.
+                    </div>
+                    <div id="inspectorContent" class="hidden space-y-4">
+                        <div class="flex flex-wrap justify-between items-center border-b border-slate-700 pb-3">
+                            <div>
+                                <span class="text-xs text-emerald-400 uppercase tracking-wider font-bold">Selected Sample Point</span>
+                                <div class="text-2xl font-black mt-0.5" id="outDay">Day 140</div>
+                            </div>
+                            <div class="grid grid-cols-2 gap-4 text-right">
+                                <div>
+                                    <span class="text-slate-400 text-xs block">Total Oil $f(x)$</span>
+                                    <span class="text-lg font-bold text-emerald-400" id="outTotal">2.34%</span>
+                                </div>
+                                <div>
+                                    <span class="text-slate-400 text-xs block">Synthesis Speed $f'(x)$</span>
+                                    <span class="text-lg font-bold text-amber-400" id="outRate">+0.12%/day</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div>
+                            <span class="text-xs text-slate-400 font-bold block mb-1">Agro-Processing Layman Breakdown:</span>
+                            <p class="text-sm text-slate-200 leading-relaxed italic" id="outExplain">Select a node to extract real-time process insights.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Footer -->
+        <footer class="text-center text-xs text-slate-400 pt-4 border-t border-slate-200">
+            Agro-Product Technology Math Toolkit • Developed for Educational Purposes • Rendered using Chart.js Core Engines
+        </footer>
+    </div>
+
+    <!-- Application Script Engine -->
+    <script>
+        // Mathematical constants representing local DxP parameters
+        const L = 25;       // Carrying capacity parameter (maximum accumulated lipid mass above base line)
+        const k = 0.25;     // Growth velocity constant
+        const x0 = 156;     // Inflection day point (midway of maturation window)
+        const base = 2;     // Baseline default oil accumulation prior to day 140
+
+        // 1. Core Functions formulas mapped out programmatically 
+        function f(x) {
+            return (L / (1 + Math.exp(-k * (x - x0)))) + base;
+        }
+
+        function f_prime(x) {
+            const expTerm = Math.exp(-k * (x - x0));
+            const numerator = L * k * expTerm;
+            const denominator = Math.pow(1 + expTerm, 2);
+            return numerator / denominator;
+        }
+
+        // 2. Generate Data Pools across ripening window (Days 140 to 175)
+        const labels = [];
+        const dataFX = [];
+        const dataFPrime = [];
+
+        for (let x = 140; x <= 175; x++) {
+            labels.push(x);
+            dataFX.push(f(x).toFixed(2));
+            // Secondary scaling factor (*10) applied to the chart representation to align layout visuals elegantly
+            dataFPrime.push((f_prime(x) * 10).toFixed(2)); 
+        }
+
+        // 3. Natural Language Explanation generator based on the state of the rate curve
+        function getLaymanExplanation(day, rate, total) {
+            if (day < 150) {
+                return `The oil palm bunch is in its lag phase. Lipogenesis has initiated but the rate of change is low at only ${rate}% per day. Harvesting now results in poor oil yield and unformed kernels.`;
+            } else if (day >= 150 && day <= 160) {
+                return `CRITICAL PHASE: The bunch is at peak biochemical activity! At Day ${day}, the accumulation rate is blazing fast at ${rate}% every single day. The curve's steepness confirms the cells are aggressively transforming sucrose into triacylglycerols. Do not harvest yet; value is growing exponentially.`;
+            } else if (day > 160 && day < 168) {
+                return `The synthesis rate is beginning to drop back down to ${rate}% per day because the cell capacity is reaching saturation ($f(x)$ is hitting ${total}%). Lipogenesis is winding down.`;
+            } else {
+                return `OPTIMAL HARVEST REACHED: The derivative has leveled off close to 0. Maximum theoretical oil accumulation (${total}%) has stabilized. Leaving the bunch on the tree past this point will not increase product yield and risks raising harmful Free Fatty Acids (FFA).`;
+            }
+        }
+
+        // 4. Chart JavaScript Initialization 
+        const ctx = document.getElementById('lipogenesisChart').getContext('2d');
+        const lipogenesisChart = new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: labels,
+                datasets: [
+                    {
+                        label: "Total Oil Content f(x) (%)",
+                        data: dataFX,
+                        borderColor: '#059669',
+                        backgroundColor: 'rgba(5, 150, 105, 0.05)',
+                        borderWidth: 3,
+                        tension: 0.3,
+                        pointBackgroundColor: '#059669',
+                        pointHoverRadius: 8,
+                        yAxisID: 'y'
+                    },
+                    {
+                        label: "Synthesis Speed f'(x) (Scaled x10)",
+                        data: dataFPrime,
+                        borderColor: '#f59e0b',
+                        borderDash: [5, 5],
+                        backgroundColor: 'transparent',
+                        borderWidth: 2,
+                        tension: 0.3,
+                        pointBackgroundColor: '#f59e0b',
+                        pointHoverRadius: 8,
+                        yAxisID: 'yRate'
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { display: false },
+                    tooltip: {
+                        callbacks: {
+                            label: function(context) {
+                                let label = context.dataset.label || '';
+                                let val = context.parsed.y;
+                                if (context.datasetIndex === 1) {
+                                    // Reverse the scaled presentation factor for accurate tooltip reading
+                                    val = (val / 10).toFixed(2);
+                                    return `Rate f'(x): +${val}% / Day`;
+                                }
+                                return `Total Lipid Content: ${val}%`;
+                            }
+                        }
+                    }
+                ],
+                scales: {
+                    x: {
+                        title: { display: true, text: 'Days Post-Anthesis (Maturation Time)', font: { weight: 'bold' } },
+                        grid: { color: 'rgba(0,0,0,0.03)' }
+                    },
+                    y: {
+                        type: 'linear',
+                        display: true,
+                        position: 'left',
+                        title: { display: true, text: 'Total Oil Weight Mass (%)', font: { weight: 'bold' } },
+                        min: 0,
+                        max: 30,
+                        grid: { color: 'rgba(0,0,0,0.05)' }
+                    },
+                    yRate: {
+                        type: 'linear',
+                        display: true,
+                        position: 'right',
+                        title: { display: true, text: 'Instantaneous Synthesis Rate (% / Day)', font: { weight: 'bold' } },
+                        min: 0,
+                        max: 20,
+                        grid: { drawOnChartArea: false },
+                        ticks: {
+                            callback: function(value) {
+                                return (value / 10).toFixed(1); // Converts visual scale back to true mathematical derivative unit
+                            }
+                        }
+                    }
+                },
+                onClick: (e) => {
+                    const points = lipogenesisChart.getElementsAtEventForMode(e, 'nearest', { intersect: false }, true);
+                    if (points.length > 0) {
+                        const index = points[0].index;
+                        const targetDay = labels[index];
+                        
+                        // Execute absolute calculations
+                        const totalOil = f(targetDay).toFixed(2);
+                        const rateOfChange = f_prime(targetDay).toFixed(2);
+                        const interpretation = getLaymanExplanation(targetDay, rateOfChange, totalOil);
+
+                        // Trigger visual shift inside DOM components
+                        document.getElementById('inspectorPrompt').classList.add('hidden');
+                        const content = document.getElementById('inspectorContent');
+                        content.classList.remove('hidden');
+                        
+                        const card = document.getElementById('inspectorCard');
+                        card.classList.remove('opacity-60');
+                        card.classList.add('ring-2', 'ring-emerald-500');
+
+                        // Feed updated telemetry to view nodes
+                        document.getElementById('outDay').innerText = `Day ${targetDay}`;
+                        document.getElementById('outTotal').innerText = `${totalOil}%`;
+                        document.getElementById('outRate').innerText = `+${rateOfChange}% / day`;
+                        document.getElementById('outExplain').innerText = interpretation;
+                    }
+                }
+            }
+        });
+    </script>
+</body>
+</html>
